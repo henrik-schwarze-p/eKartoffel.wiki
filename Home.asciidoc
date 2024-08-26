@@ -1,14 +1,7 @@
 = Kartoffel Documentation
-////
-Big ol' comment
-
-sittin' right 'tween this here title 'n header metadata
-////
-Dan Allen <thedoc@asciidoctor.org>
-:description: A demo of Asciidoctor. This document \
-              exercises numerous features of AsciiDoc \
-              to test Asciidoctor compliance.
-:library: Asciidoctor
+Kurt Schwarze <kurt.schwarze@icloud.com>
+:description: The small eKartoffel documentation.
+:library: eKartoffel
 :idprefix:
 :numbered:
 :imagesdir: images
@@ -29,7 +22,7 @@ toc::[]
 
 WARNING: A relay is a component that allows you to control higher voltage with your controller. With a relay you can turn a lamp off on certain condition, turn on a solenoid, and a long long etcetera. The problem is that if you make a mistake using a relay, you are dead. In eKartoffel, you should use a RC component. They are cheap, and more than that, they are secure. No way to die. Please, use them.
 
-== yA2 Simple Tutorial
+== A Simple Tutorial
 
 === Hello World
 
@@ -38,6 +31,8 @@ Lets start with the following Hello World app.
 All apps in eKartoffel have 3 regions. An upper bar, where the name of the App and the time are displayed, the middle section, where your App should show its state and the toolbar on the bottom.
 
 image::hw.png[]
+
+image::a1.png[]
 
 === startScreen(void)
 
