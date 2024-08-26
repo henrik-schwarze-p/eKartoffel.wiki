@@ -38,11 +38,11 @@ The code is quite simple:
 
 [source,c]
 ----
-#include "AquaOS.h"
+#include "Kartoffel.h"
 
 namespace hello_world {
     void startScreen() { <1>
-        drawCenteredString(PSTR("Hello World!")); <2>
+        print(PSTR("Hello World")); <2>
         toolbarAddHome(); <3>
     }
 }
@@ -56,15 +56,15 @@ TIP: Apps are always active, not only when they are in the foreground. They get 
 
 === A Counter
 
-This small applications counts how many times the toolbar button "+" is being pressed.
+Lets add a bit of interaction. This small applications counts how many times the toolbar button "+" is being pressed.
 
 image::counter.png[]
 
 [source,c]
 ----
-#include "AquaOS.h"
+#include "Kartoffel.h"
 
-namespace counter {
+namespace hello_world {
     void startScreen(); <1>
     int counter=0;      <2>
     void count(int param) { <3>
