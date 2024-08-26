@@ -32,8 +32,6 @@ All apps in eKartoffel have 3 regions. An upper bar, where the name of the App a
 
 image::hw.png[]
 
-image::a1.png[]
-
 === startScreen(void)
 
 The code is quite simple:
