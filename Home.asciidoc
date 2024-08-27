@@ -24,6 +24,8 @@ WARNING: A relay is a component that allows you to control higher voltage with y
 
 == A Simple Tutorial
 
+eKartoffel is written mostly in C, with a bit of C++. A basic knowledge of C is needed, including pointer to functions (for the callbacks) and function prototypes (you have to have declared the function before it is used). Other than that, it looks very similar to other languages, like Java or Javascript.
+
 === Hello World
 
 Lets start with the following Hello World app. 
@@ -65,33 +67,30 @@ image::counter.png[]
 #include "Kartoffel.h"
 
 namespace hello_world {
-    void startScreen(); <1>
-    int counter=0;      <2>
-    void count(int param) { <3>
+    int counter=0;      <1>
+    void count(int param) { <2>
         counter++;
-        goToScreen(startScreen); <4>
+        repaint(); <3>
     }
-    void startScreen() { <5>
+    void startScreen() { <4>
         print(PSTR("Counting:")); // PSTR is important!
         print(counter);
-        toolbarAdd(PSTR("+"), count, 0); <6> 
+        toolbarAdd(PSTR("+"), count, 0); <5> 
         toolbarAddHome();
     }
 }
 ----
-<1> We need the function prototype to help C++ compile.
-<2> The variable to count the number of presses.
-<3> Any function with the signature `void function(int param)` is called a *command* in eKartoffel. 
-<4> A *command* can ask a screen to be drawn, using the `goToScreen(screen)` function. In this case, the screen that shows how many presses have been there, is also `startScreen`. 
-<5> `startScreen` is called when the app goes to foreground *and* when the count function is invoked.
-<6> Here, a button with the label "+" is added. If pressed, the function `count` will be called with the parameter `0` (you could also omit the third parameter, 0 is passed by default). In this case, the parameter is not important. PSTR is important, if missing, eKartoffel will crash.
-
+<1> The variable to count the number of presses.
+<2> Any function with the signature `void function(int param)` is called a *command* in eKartoffel. 
+<3> A *command* can ask a screen to be updated, using the `repaint()` function.
+<4> `startScreen` is called when the app goes to foreground *and* when the app is repainted.
+<5> Here, a button with the label "+" is added. If pressed, the function `count` will be called with the parameter `0` (you could also omit the third parameter, 0 is passed by default). In this case, the parameter is not important. PSTR is important, if missing, eKartoffel will crash.
 
 ==== Screens
 
-The GUI of an App in Sketche is normaly composed of many "screens". You start at the start screen, and then you can jump to other "screens". For example, one screen can be the main screen, other the configuration and other one view of the state.
+The GUI of an App in Sketche is normaly composed of many "screens". You start at the start screen, and then you can jump to other "screens". For example, one screen can be the main screen, other the configuration and other can show the state.
 
-Screens are functions that draw a complete UI screen (including the toolbar). This function receive no parameters. To draw a screen using the `screenFn` function, call `goToScreen(screenFn)`. eKartoffel remembers the "screen" where it currently is. You can use the function `currentScreenIs` to test which screen is being currently shown.
+Screens are functions that draw a complete UI (including the toolbar). This function receive no parameters. To draw a screen using the `screenFn` function, call `goToScreen(screenFn)`. eKartoffel remembers the "screen" where it currently is. You can use the function `currentScreenIs` to test which screen is being currently shown.
 
 ==== Commands
 
@@ -99,7 +98,7 @@ Commands are called when a button is pressed in the toolbar. The *param* paramet
 
 === Persistent Variables
 
-In the last code example,  the variable counter will be reset to 0 everytime the microcontroller is powered on. There is a mechanism in eKartoffel that will keep the value of a variable in the EEPROM. This is very handy in apps that have a configuration, and saves the user from a lot of work.
+In the following code example,  the variable counter will be reset to 0 everytime the microcontroller is powered on. There is a mechanism in eKartoffel that will keep the value of a variable in the EEPROM. This is very handy in apps that have a configuration or many instances, and saves the user from a lot of work.
 
 The use of persistant variables is almost transparent. There is no need to access the EEPROM directly, and only 2 functions have to be added, regardless of the amount of variables.
 
@@ -107,10 +106,9 @@ TIP: Persistent variables should not be changed frequently. Plan to change a per
 
 [source,c]
 ----
-#include "AquaOS.h"
+#include "kartoffel.h"
 
-namespace counter {
-    void startScreen();
+namespace hello_world {
 
     int counter;
 
@@ -124,7 +122,7 @@ namespace counter {
 
     void count(int param) {
         counter++;
-        goToScreen(startScreen);
+        repaint();
     }
 
     void startScreen() {
@@ -138,16 +136,16 @@ namespace counter {
 ----
 <1> When using persistent variables, they have to be initialized in the `whenCreated` function. 
 <2> The variable is assigned a value, in a normal way. The asignment to the EEPROM happens automatically.
-<3> This function turns the variable into a persistent variable. 
-<4> The funcion name is `pregister`, and it is overloaded, so that it can be called with different parameter types. 
+<3> This function turns variables persistent ones. 
+<4> The funcion name is `pregister`, and it is overloaded, so that it can be called with different parameter types. After this call, any change the counter variable will be persisted.
 
 ==== whenCreated()
 
-This function will be called only once in the whole app lifetime. If the microcontroller is disconnected and connected again, this function won't be called. You can put more initialisation code here, 
+This function will be called only once in the whole app lifetime. If the microcontroller is disconnected and connected again, this function won't be called. You can put more initialisation code here.
 
 ==== registerVars()
 
-This function should only register variables (with `pregister` and `mregister`). This function will be called in the background constantly by eKartoffel to persist variables but also to do context switching. Don't write any business logic here.
+This function should only register variables (with `pregister` and `mregister`). This function will be called in the background constantly by eKartoffel to persist variables but also to do context switching. Don't write any business logic here (like ifs, or whiles!).
 
 === Singleton App Instance
 
@@ -162,8 +160,7 @@ If you want eKartoffel to avoid running more than one instance of one applicatio
 [source,c]
 ----
 ...
-namespace counter {
-    void startScreen();
+namespace hello_world {
     int counter=0;
 	...
 
@@ -180,7 +177,7 @@ If you return `APP_CARDINALITY_ALWAYS_ONE`, then eKartoffel will create automati
 
 On the other hand, if you return `APP_CARDINALITY_MAX_ONE`, you can delete the instance of the app, or create one instance, but not two.
 
-There are three possibilities:
+In summary, there are three possibilities:
 
 * APP_CARDINALITY_ALWAYS_ONE
 * APP_CARDINALITY_MAX_ONE
@@ -196,7 +193,7 @@ The following is a version where counter can have many instances, and the variab
 
 [source,c]
 ----
-#include "AquaOS.h"
+#include "kartoffel.h"
 
 namespace counter {
     int counter;
@@ -216,14 +213,10 @@ namespace counter {
 		...
 }
 ----
-<1> When using persistent variables, they have to be initialized in the `whenPowered` function. 
+<1> When using variables in an app that can have many instances, they have to be initialized in the `whenPowered` function if they shouldn't be shared.
 <2> The variable is assigned a value, in a normal way. 
-<3> This function turns the variable into a variable that can have different values for each instance. 
+<3> This function turns the variable into a variable that can have different values for *each* instance. 
 <4> The funcion name is `mregister`, and it is overloaded, so that it can be called with different parameter types. 
-
-==== whenPowered()
-
-This function is called every time the microcontroller is powered up. You can put any code you want here, but normally, the RAM variables are initialized.
 
 ==== registerVars() for multiple RAM variable instances
 
@@ -265,30 +258,6 @@ void monitor(int x, int y, int w, int h) { <1>
 <2> If the instance is not configured (this is internal to that app), the message "Not configured" is shown in the monitor.
 <3> The whole area is filled with the default background color
 <4> A smaller rect is drawn, representing if water is being touched. `touching()` is a function that looks at the value of a digital port, connected to the water sensor.
-
-=== The State
-
-The Monitor code in last section has a problem: it flickers. Microcontrollers don't use any kind of double buffering, and that means that if you redraw an area of the screen and aren't  careful, you will see flickering.
-
-App can implement the `int state()` function, that returns a 16-bit number with a self-defined state, with the goal to tell eKartoffel if the app has changed since the last call to this function.
-
-For example, state 0 may be *not configured*. If eKartoffel call this function for an app, and the app returns 0, and then it again returns 0, then eKartoffel has a hint that nothing has happened in this app. In a PH app, the state can be 0 if not configured, 10 if the last measured PH is 1.0, 30 if the last values was 3.0, etc. 
-
-The Monitor uses the state to know when to redraw its contents.
-
-As an example, consider the state function of the PH app:
-
-[source,c]
-----
-int state() {
-    if (!configured())
-        return STATE_NOT_CONFIGURED; <1>
-    return (int)(10.0*ph());
-}
-----
-<1> STATE_NOT_CONFIGURED is a special value, that is used by the monitor to display a "not configured" message.
-
-If the state function is not implemented, eKartoffel assumes the state of the app is always changing (the same as STATE_CHANGED)
 
 === Gluing
 
