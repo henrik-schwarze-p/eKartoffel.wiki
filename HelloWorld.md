@@ -1,5 +1,3 @@
-# Hello World
-
 eKartoffel is written mostly in C, with a bit of C++. A basic knowledge of C is needed, including pointer to functions (for the callbacks) and function prototypes (you have to have declared the function before it is used). Other than that, it looks very similar to other languages, like Java or Javascript.
 
 Lets start with the following Hello World app. 
