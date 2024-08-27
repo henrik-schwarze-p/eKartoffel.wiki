@@ -56,6 +56,39 @@ foreground is `startScreen`.
 
 TIP: Apps are always active, not only when they are in the foreground. They get called every second to perform it business logic, but only one app can be on the foreground at a given time. In other words, only one app receives the UI events.
 
+=== Graphics
+
+eKartoffel can do simple graphics.
+
+image::graphics.png[]
+
+[source,c]
+----
+#include "Kartoffel.h"
+
+namespace helloWorld {
+   void startScreen() {
+       for (int i=0;i<30;i++)
+           for (int j=0;j<15;j++) {
+               setColor(colorFromRGB(i*8, j*10, 4*i));
+               fillRect(i*10+5, j*10+20, 8, 8);
+           }
+       setColor(colorBlue);
+       setPrintY(180);
+       print(PSTR("Hello World"));
+       setColor(colorRed);
+       drawLine(85, 180, 300, 180);
+       setColor(colorGreen);
+       drawLine(85, 185, 300, 185);
+       setColor(colorBlue);
+       drawLine(85, 190, 300, 190);
+
+       toolbarAddHome();
+   }
+}
+----
+Nothing special
+
 === A Counter
 
 Lets add a bit of interaction. This small applications counts how many times the toolbar button "+" is being pressed.
