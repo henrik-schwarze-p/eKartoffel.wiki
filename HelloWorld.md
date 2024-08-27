@@ -7,7 +7,7 @@ Lets start with the following Hello World app.
 All apps in eKartoffel have 3 regions. An upper bar, where the name of the App and the time are displayed, the middle section, where your App should show its state and the toolbar on the bottom.
 
 
-![hello world](helloWorld.png)
+![hello world](images/helloWorld.png)
 
 === startScreen(void)
 
