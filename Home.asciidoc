@@ -24,6 +24,8 @@ WARNING: A relay is a component that allows you to control higher voltage with y
 
 [[ HelloWorld ]]
 
+Dos[holi]
+
 
 === Graphics
 
