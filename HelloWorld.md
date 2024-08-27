@@ -13,8 +13,7 @@ All apps in eKartoffel have 3 regions. An upper bar, where the name of the App a
 
 The code is quite simple:
 
-[source,c]
-----
+```c
 #include "Kartoffel.h"
 
 namespace hello_world {
@@ -23,7 +22,7 @@ namespace hello_world {
         toolbarAddHome(); <3>
     }
 }
-----
+```
 <1> All eKartoffel apps are written using callbacks, that is, functions that are called when certain functionality has to be performed. The function that is called when a app goes to the 
 foreground is `startScreen`. 
 <2> *Very* important: Strings in eKartoffel always have to be static and stored in the code memory segment. Always use PSTR, if not, the App will crash. 
