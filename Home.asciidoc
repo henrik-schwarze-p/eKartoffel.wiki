@@ -87,7 +87,8 @@ namespace helloWorld {
    }
 }
 ----
-Nothing special
+
+It is important to note that the method drawLine is very slow when the lines are not straight, that is, vertical or horizontal.
 
 === A Counter
 
@@ -118,12 +119,6 @@ namespace hello_world {
 <3> A *command* can ask a screen to be updated, using the `repaint()` function.
 <4> `startScreen` is called when the app goes to foreground *and* when the app is repainted.
 <5> Here, a button with the label "+" is added. If pressed, the function `count` will be called with the parameter `0` (you could also omit the third parameter, 0 is passed by default). In this case, the parameter is not important. PSTR is important, if missing, eKartoffel will crash.
-
-==== Screens
-
-The GUI of an App in Sketche is normaly composed of many "screens". You start at the start screen, and then you can jump to other "screens". For example, one screen can be the main screen, other the configuration and other can show the state.
-
-Screens are functions that draw a complete UI (including the toolbar). This function receive no parameters. To draw a screen using the `screenFn` function, call `goToScreen(screenFn)`. eKartoffel remembers the "screen" where it currently is. You can use the function `currentScreenIs` to test which screen is being currently shown.
 
 ==== Commands
 
@@ -254,6 +249,81 @@ namespace counter {
 ==== registerVars() for multiple RAM variable instances
 
 The variables that should not be shared, that is, the variables that should be owned by each instance, should be registered using `mregister`. A use case, would be a PH meter that averages the last 10 readings and shows that value. There is no use in putting those values in the EEPROM (as they change all the time), so it is better to put them in RAM. It is important that each of these values is *protected* for each instance, you don't want the values for different probes to be mixed.
+
+=== Screens
+
+The GUI of an App in Sketche is normaly composed of many "screens". You start at the start screen, and then you can jump to other "screens". For example, one screen can be the main screen, other the configuration and other can show the state.
+
+Screens are functions that draw a complete UI (including the toolbar). This function receive no parameters. 
+
+Screens are painted when you call the `repaint()` method. Which screen is active, is determined by the goToScreen(screenFn) method. eKartoffel remembers the "screen" where it currently is. You can use the function `currentScreenIs` to test which screen is being currently shown.
+
+This example has two screens, that jump from one to the other if you click on the toolbar:
+
+image::start_screen.png[]
+
+The second screen doesn't even have a *Go Home* button.
+
+image::screen_b.png[]
+
+The code, as always, is very minimalistic:
+
+[source,c]
+----
+#include "Kartoffel.h"
+
+namespace helloWorld {
+
+  void startScreen(); // this is C!
+  void screenB();
+
+  // Commands
+  void setB(int param) {
+    goToScreen(screenB);
+  }
+
+  void setStartScreen(int param) {
+    goToScreen(startScreen);
+  }
+
+  // Screens
+  void screenB() {
+    print("Screen B");
+    toolbarAdd(PSTR("Go to start screen"), setStartScreen);
+  }
+
+   void startScreen() {
+       print("Screen A");
+       toolbarAdd(PSTR("Go to B"), setB);
+       toolbarAddHome();
+   }
+}
+----
+
+The advantage of having a command that jumps to the screen is that you can put some business logic in the function. But if you *just* want to change screens from the toolbar, you can use the toolbarAddScreen function, that is even shorter:
+
+[source,c]
+----
+#include "Kartoffel.h"
+
+namespace helloWorld {
+
+  void startScreen(); // this is C!
+
+  // Screens
+  void screenB() {
+    print("Screen B");
+    toolbarAddScreen(PSTR("Go to start screen"), startScreen);
+  }
+
+   void startScreen() {
+       print("Start screen");
+       toolbarAddScreen(PSTR("Go to B"), screenB);
+       toolbarAddHome();
+   }
+}
+----
+
 
 === The Monitor
 
