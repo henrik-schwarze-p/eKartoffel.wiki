@@ -26,6 +26,8 @@ WARNING: A relay is a component that allows you to control higher voltage with y
 
 eKartoffel is written mostly in C, with a bit of C++. A basic knowledge of C is needed, including pointer to functions (for the callbacks) and function prototypes (you have to have declared the function before it is used). Other than that, it looks very similar to other languages, like Java or Javascript.
 
+include::partial/hello_world.adoc[]
+
 === Hello World
 
 Lets start with the following Hello World app. 
@@ -324,6 +326,9 @@ namespace helloWorld {
 }
 ----
 
+=== Multitasking
+
+eKartoffel offers the possibility to have many 
 
 === The Monitor
 
@@ -410,7 +415,7 @@ eKartoffel provides all the scaffolding needed to allow apps to be used by the r
 
 === Logging 
 
-== API 
+== API Reference
 
 === Screens
 
