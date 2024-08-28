@@ -13,5 +13,5 @@ pie
 Welcom to the eKartoffel wiki!
 
 - Start with the [[HelloWorld]] example
-- Then do a bit of [[Graphics]]
-- Then add a bit of [[Interaction]]
+- A small chapter on [[Graphics]]
+- Do a [[Interaction | dd]](ee)
