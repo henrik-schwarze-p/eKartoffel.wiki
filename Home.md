@@ -10,7 +10,8 @@ Welcome to the eKartoffel wiki!
 - Do an [[Interactive Application]].
 - Add persistence variables to have an [[Persistant Application]]
 - Explore the [[Cardinality]] of applications
-- Work with application with many [[Screens]]
+- Work with application with many [[Screens]].
+- [[Background processes]].
 - Allow you application to communicate with others using the [[Conditions and Actions]] system.
 
 A word about [[Security]]
