@@ -10,4 +10,8 @@ pie
 "TV shows" : 20
 ```
 
-[[HelloWorld]] asko
+Welcom to the eKartoffel wiki!
+
+- Start with the [[HelloWorld]] example
+- Then do a bit of [[Graphics]]
+- Then add a bit of [[Interaction]]
