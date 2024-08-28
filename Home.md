@@ -1,7 +1,3 @@
-![title](images/title.png)
-
-# Kartoffel Documentation
-
 Welcome to the eKartoffel wiki! Learn how to write touch enabled application for microcontrollers.
 
 - A small [[Introduction]]
