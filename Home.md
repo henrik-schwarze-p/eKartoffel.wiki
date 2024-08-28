@@ -14,4 +14,4 @@ Welcom to the eKartoffel wiki!
 
 - Start with the [[HelloWorld]] example
 - A small chapter on [[Graphics]]
-- Do a [[Interaction | dd]](ee)
+- Do an [[Interactive Application]])
