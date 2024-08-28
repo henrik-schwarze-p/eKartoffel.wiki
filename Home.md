@@ -1,6 +1,6 @@
 Welcome to the eKartoffel wiki! Learn how to write touch enabled application for microcontrollers.
 
-- A small [[Introduction]]
+- [[Introduction]]
 - Start with the [[HelloWorld]] example.
 - A small chapter on [[Graphics]].
 - Do an [[Interactive Application]].

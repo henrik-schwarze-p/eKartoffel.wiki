@@ -1,5 +1,3 @@
-# Screens
-
 The GUI of an App in Sketche is normaly composed of many "screens". You start at the start screen, and then you can jump to other "screens". For example, one screen can be the main screen, other the configuration and other can show the state.
 
 Screens are functions that draw a complete UI (including the toolbar). This function receive no parameters.
