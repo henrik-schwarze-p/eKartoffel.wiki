@@ -1,4 +1,4 @@
-= Kartoffel Documentation
+# Kartoffel Documentation
 
 toc::[]
 
@@ -10,4 +10,4 @@ pie
 "TV shows" : 20
 ```
 
-[Hello](HelloWorld.md)
+[[HelloWorld]] asko
