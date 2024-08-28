@@ -12,6 +12,7 @@ Welcome to the eKartoffel wiki!
 - Explore the [[Cardinality]] of applications
 - Work with application with many [[Screens]].
 - [[Background processes]].
+- See many applications at once in [[The Monitor]].
 - Allow you application to communicate with others using the [[Conditions and Actions]] system.
 
 A word about [[Security]]
