@@ -1,4 +1,4 @@
-The GUI of an App in Sketche is normaly composed of many "screens". You start at the start screen, and then you can jump to other "screens". For example, one screen can be the main screen, other the configuration and other can show the state.
+The GUI of an App in Sketche is normaly composed of many _screens_. You start at the _start screen_, and then you can jump to other _screens_, like a configuration or an info.
 
 Screens are functions that draw a complete UI (including the toolbar). This function receive no parameters.
 
@@ -48,7 +48,6 @@ namespace helloWorld {
 The advantage of having a command that jumps to the screen is that you can put some business logic in the function. But if you _just_ want to change screens from the toolbar, you can use the toolbarAddScreen function, that is even shorter:
 
 ```c
-
 #include "Kartoffel.h"
 
 namespace helloWorld {
