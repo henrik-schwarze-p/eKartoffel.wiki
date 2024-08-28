@@ -11,8 +11,12 @@ Welcome to the eKartoffel wiki!
 - Add persistence variables to have an [[Persistant Application]]
 - Explore the [[Cardinality]] of applications
 - Work with application with many [[Screens]].
+- Add [[Dialogs]] to your app with just a bit of code!
+- [[The Toolbar]].
 - [[Background processes]].
 - See many applications at once in [[The Monitor]].
+- [[Touch Events]].
+- Learn how use [[The Log System]].
 - Allow you application to communicate with others using the [[Conditions and Actions]] system.
 
 A word about [[Security]]
