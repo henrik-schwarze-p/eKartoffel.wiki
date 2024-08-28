@@ -33,7 +33,8 @@ In summary, there are three possibilities:
 
 eKartoffel allows many instances of an app to be run concurrently. This presents a major problem, the declared variables are shared between all the instances. This may be ok sometimes, but normally you want each instance to have its own variable space. Fortunately, the mechanism is almost exactly the same as using persistent variables.
 
-TIP: Persistent variables are automatically allocated for each instance, and not shared. Only variables that are volatile (in the RAM), have to be registered.
+> [!Tip]
+> Persistent variables are automatically allocated for each instance, and not shared. Only variables that are volatile (in the RAM), have to be registered.
 
 The following is a version where counter can have many instances, and the variables are volatile.
 
