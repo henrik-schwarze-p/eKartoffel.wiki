@@ -26,5 +26,8 @@ namespace helloWorld {
    }
 }
 ```
->[!TIP]
->It is important to note that the method drawLine is very slow when the lines are not straight, that is, vertical or horizontal.
+
+> [!TIP]
+> It is important to note that the method drawLine is very slow when the lines are not straight, that is, vertical or horizontal.
+
+CPRINTC

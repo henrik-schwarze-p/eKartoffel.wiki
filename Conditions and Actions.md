@@ -10,10 +10,12 @@ But there is a third way to handle this problem: allowing some kind of interapp 
 
 The main idea is to create apps that are sensors or actors (when possible):
 
-Sensors::
+## Sensors
+
 These apps measure certain value(s), and provide _conditions_ for the other apps. To name a few, a PH app could provide the following conditions: basic, alcaline, PH lower than some value, PH higher than some value or PH changed more than some quantity in the last 10 minutes.
 
-Actors::
+## Actors
+
 These apps take actions, open a valve, send a sms, close a solenoid, write a value to an analog port, etc. For example, the solenoid app provides just two actions: turn a digital port on (or off) for at least n seconds.
 eKartoffel allows the user to "glue" these apps using a rule system. For example, the user can specify rules like
 
@@ -40,15 +42,3 @@ Conditions can be ANDed
 will release food when the PH is in the range ]6.3,6.5[
 
 eKartoffel provides all the scaffolding needed to allow apps to be used by the rule system.
-
-=== Logging
-
-== API Reference
-
-=== Screens
-
-=== Drawing
-
-=== Logging
-
-=== R

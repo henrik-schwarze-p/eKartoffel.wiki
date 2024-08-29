@@ -4,7 +4,7 @@ Lets add a bit of interaction. This small applications counts how many times the
 
 image::counter.png[]
 
-```bash
+```c
 #include "Kartoffel.h"
 
 namespace hello_world {
