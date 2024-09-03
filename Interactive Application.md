@@ -15,7 +15,7 @@ namespace hello_world {
     }
     void startScreen() { <4>
         print(PSTR("Counting:")); // PSTR is important!
-        print(counter);
+        cprint(counter);
         toolbarAdd(PSTR("+"), count, 0); <5>
         toolbarAddHome();
     }

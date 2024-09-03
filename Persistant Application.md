@@ -11,28 +11,26 @@ The use of persistant variables is almost transparent. There is no need to acces
 #include "kartoffel.h"
 
 namespace hello_world {
+    int counter;
+    void whenCreated() { <1>
+        counter = 0; <2>
+    }
 
-  int counter;
+    void registerVars() { <3>
+        pregister(&counter); <4>
+    }
 
-  void whenCreated() { <1>
-    counter = 0; <2>
-  }
+    void count(int param) {
+        counter++;
+        repaint();
+    }
 
-  void registerVars() { <3>
-    pregister(&counter); <4>
-  }
-
-  void count(int param) {
-    counter++;
-    repaint();
-  }
-
-  void startScreen() {
-    print(PSTR("Counting:"));
-    print(counter);
-    toolbarAdd(PSTR("+"), count, 0);
-    toolbarAddHome();
-  }
+    void startScreen() {
+        print(PSTR("Counting:"));
+        print(counter);
+        toolbarAdd(PSTR("+"), count, 0);
+        toolbarAddHome();
+    }
 }
 ```
 
