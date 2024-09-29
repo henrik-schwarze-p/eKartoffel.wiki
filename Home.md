@@ -12,7 +12,6 @@ Welcome to the eKartoffel wiki! Learn how to write touch enabled application for
 - [[Background processes]].
 - See many applications at once in [[The Monitor]].
 - [[Touch Events]].
-- Learn how use [[The Log System]].
 - Allow you application to communicate with others using the [[Conditions and Actions]] system.
 
 > [!WARNING]

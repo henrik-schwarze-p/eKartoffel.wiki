@@ -1,0 +1,16 @@
+```c
+void toolbarAdd(toolbarButtonSize mini, int isEnabled, const char* label, command fn, int param, int first, int last)
+void toolbarAddScreen(toolbarButtonSize mini, int isEnabled, const char* label, screen screen, int first, int last)
+void toolbarAdd(toolbarButtonSize mini, int isEnabled, const char* label, command fn, int param)
+void toolbarAdd(toolbarButtonSize mini, int isEnabled, const char* label, command fn)
+void toolbarAdd(const char* label, command fn, int param)
+void toolbarAdd(const char* label, command fn, int param, int f1, int f2)
+void toolbarAdd(const char* label, command fn)
+void toolbarAddScreen(const char* label, screen screen)
+void toolbarAddScreen(int isEnabled, const char* label, screen screen)
+void toolbarAdd(int isEnabled, const char* label, command fn)
+void toolbarAddScreen(toolbarButtonSize mini, int isEnabled, const char* label, screen screen)
+void toolbarAddHome()
+void toolbarAddScreenBack(screen back)
+void toolbarAddBack(command cmd)
+```
