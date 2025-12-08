@@ -1,19 +1,32 @@
-Welcome to the eKartoffel wiki! Learn how to write touch enabled application for microcontrollers.
+# Welcome to the Kartoffel Wiki!
+
+Kartoffel is a framework for creating touch enabled micro controller applications.
+
+How?
+
+1) Provides easy to use graphic and touch library
+2) Can be emulated in macOS or Windows, you see exactly the same in your computer and microcontroller, without having to deploy continuously
+3) Provides an AppStore to share your applications
+4) 
+
+Learn how to build **touch-enabled applications** for microcontrollers.
 
 - [[Introduction]]
 - Start with the [[HelloWorld]] example.
-- A small chapter on [[Graphics]].
-- Do an [[Interactive Application]].
-- Add persistence variables to have a [[Persistant Application]]
-- Explore the [[Cardinality]] of applications.
-- Work with application with many [[Screens]].
-- Add [[Dialogs]] to your app with just a bit of code!
-- [[The Toolbar]].
-- [[Background processes]].
-- See many applications at once in [[The Monitor]].
-- [[Touch Events]].
-- Allow you application to communicate with others using the [[Conditions and Actions]] system.
-- [[Why no classes]]?
+- Work with [[Graphics]].
+- Create an [[Interactive Application]].
+- Add persistent variables to build a [[Persistent Application]].
+- Explore the concept of [[Cardinality]] in applications.
+- Build applications with multiple [[Screens]].
+- Add [[Dialogs]] to your app with just a bit of code.
+- Use [[The Toolbar]].
+- Run tasks in the background with [[Background Processes]].
+- View multiple applications at once in [[The Monitor]].
+- Handle [[Touch Events]].
+- Enable communication between applications using the [[Conditions and Actions]] system.
+- Understand [[Why No Classes]]?
 
-> [!WARNING]
-> A relay is a component that allows you to control higher voltage with your controller. With a relay you can turn a lamp off on certain condition, turn on a solenoid, and a long long etcetera. The problem is that if you make a mistake using a relay, you are dead. In eKartoffel, you should use a RC component. They are cheap, and more than that, they are secure. No way to die. Please, use them.
+---
+
+[!WARNING]  
+A **relay** is a component that allows your microcontroller to control devices running at higher voltages—lamps, solenoids, and many other things.   However, **if you misuse a relay, you can be seriously injured or even killed**.  In Kartoffel, you should instead use an **RC component**. They are inexpensive, and—most importantly—**safe**. There is no risk of electric shock.   **Please use RC components instead of relays.**

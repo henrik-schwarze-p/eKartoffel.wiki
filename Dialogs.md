@@ -1,4 +1,5 @@
-eKartoffel offers the following dialogs:
+
+Kartoffel offers the following dialogs:
 
 - Choose an analog pin
 - Choose a digital pin

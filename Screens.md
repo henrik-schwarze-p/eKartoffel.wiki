@@ -2,7 +2,7 @@ The GUI of an App in Sketche is normaly composed of many _screens_. You start at
 
 Screens are functions that draw a complete UI (including the toolbar). This function receive no parameters.
 
-Screens are painted when you call the `repaint()` method. Which screen is active, is determined by the goToScreen(screenFn) method. eKartoffel remembers the "screen" where it currently is. You can use the function `currentScreenIs` to test which screen is being currently shown.
+Screens are painted when you call the `repaint()` method. Which screen is active, is determined by the goToScreen(screenFn) method. Kartoffel remembers the "screen" where it currently is. You can use the function `currentScreenIs` to test which screen is being currently shown.
 
 This example has two screens, that jump from one to the other if you click on the toolbar:
 

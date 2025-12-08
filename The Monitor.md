@@ -1,4 +1,4 @@
-It is possible to use one microcontroller with eKartoffel to perform many tasks concurrently. For example, you could have one microcontroller measuring the PHs of 4 aquariums. As said before, the philosophy of eKartoffel is to write one app that measures the PH of one aquarium, and then have 4 instances of this app running concurrently.
+It is possible to use one microcontroller with Kartoffel to perform many tasks concurrently. For example, you could have one microcontroller measuring the PHs of 4 aquariums. As said before, the philosophy of Kartoffel is to write one app that measures the PH of one aquarium, and then have 4 instances of this app running concurrently.
 
 The problem that arouses is how to show the information of all probes concurrently. If each instance is independent, and has no access to the others, how can you consolidate all the information in one screen?
 

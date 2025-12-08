@@ -1,6 +1,6 @@
 # Persistent Variables
 
-In the following code example, the variable counter will be reset to 0 everytime the microcontroller is powered on. There is a mechanism in eKartoffel that will keep the value of a variable in the EEPROM. This is very handy in apps that have a configuration or many instances, and saves the user from a lot of work.
+In the following code example, the variable counter will be reset to 0 everytime the microcontroller is powered on. There is a mechanism in Kartoffel that will keep the value of a variable in the EEPROM. This is very handy in apps that have a configuration or many instances, and saves the user from a lot of work.
 
 The use of persistant variables is almost transparent. There is no need to access the EEPROM directly, and only 2 functions have to be added, regardless of the amount of variables.
 
@@ -45,4 +45,4 @@ This function will be called only once in the whole app lifetime. If the microco
 
 ## registerVars()
 
-This function should only register variables (with `pregister` and `mregister`). This function will be called in the background constantly by eKartoffel to persist variables but also to do context switching. Don't write any business logic here (like ifs, or whiles!).
+This function should only register variables (with `pregister` and `mregister`). This function will be called in the background constantly by Kartoffel to persist variables but also to do context switching. Don't write any business logic here (like ifs, or whiles!).

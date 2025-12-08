@@ -1,4 +1,4 @@
-eKartoffel can do simple graphics.
+Kartoffel can do simple graphics.
 
 ![](images/graphics.png)
 
@@ -69,7 +69,7 @@ namespace helloWorld {
 
 ## cprint and cprintln
 
-When you open an app, eKartoffel clears the screen and call the startScreen function, to draw the interface. When the app asks to be repainted with the repaint method, eKartoffel doesn't clear the screen again, it just calls the current screen again to be redrawn.
+When you open an app, Kartoffel clears the screen and call the startScreen function, to draw the interface. When the app asks to be repainted with the repaint method, Kartoffel doesn't clear the screen again, it just calls the current screen again to be redrawn.
 
 This has two obvious advantages. The first, is speed. The second one, is avoiding flickering. THe controller is slow to paint, so erasing everything and then drawing means having a perceptible flicker.
 

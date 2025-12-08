@@ -4,7 +4,7 @@ What happens if the user wants to open a valve when the PH is less than 7.0, but
 
 One can only hope that the creator of the app wrote an app so powerful that can be configured without end. The problem is, of course, that such an application would be big, difficult to write and configure, and probably difficult to understand.
 
-One solution, is to clone the app in the store, and modify the C code to allow for needed tweaking. This is a possible way, but has itself at least two problems. The first, we could end with tens of different PH applications. The second, a user has to know how to write basic C code for this. That is not that bad, at least it is better than the complications of including a scripting language in eKartoffel.
+One solution, is to clone the app in the store, and modify the C code to allow for needed tweaking. This is a possible way, but has itself at least two problems. The first, we could end with tens of different PH applications. The second, a user has to know how to write basic C code for this. That is not that bad, at least it is better than the complications of including a scripting language in Kartoffel.
 
 But there is a third way to handle this problem: allowing some kind of interapp communication using a rule system.
 
@@ -17,7 +17,7 @@ These apps measure certain value(s), and provide _conditions_ for the other apps
 ## Actors
 
 These apps take actions, open a valve, send a sms, close a solenoid, write a value to an analog port, etc. For example, the solenoid app provides just two actions: turn a digital port on (or off) for at least n seconds.
-eKartoffel allows the user to "glue" these apps using a rule system. For example, the user can specify rules like
+Kartoffel allows the user to "glue" these apps using a rule system. For example, the user can specify rules like
 
 - If the PH > 6.5
   - open the CO2 solenoid
@@ -41,4 +41,4 @@ Conditions can be ANDed
 
 will release food when the PH is in the range ]6.3,6.5[
 
-eKartoffel provides all the scaffolding needed to allow apps to be used by the rule system.
+Kartoffel provides all the scaffolding needed to allow apps to be used by the rule system.

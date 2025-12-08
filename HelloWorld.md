@@ -1,8 +1,8 @@
-eKartoffel is written mostly in C, with a bit of C++. A basic knowledge of C is needed, including pointer to functions (for the callbacks) and function prototypes (you have to have declared the function before it is used). Other than that, it looks very similar to other languages, like Java or Javascript.
+Kartoffel is written mostly in C, with a bit of C++. A basic knowledge of C is needed, including pointer to functions (for the callbacks) and function prototypes (you have to have declared the function before it is used). Other than that, it looks very similar to other languages, like Java or Javascript.
 
 Lets start with the following Hello World app.
 
-All apps in eKartoffel have 3 regions. An upper bar, where the name of the App and the time are displayed, the middle section, where your App should show its state and the toolbar on the bottom.
+All apps in Kartoffel have 3 regions. An upper bar, where the name of the App and the time are displayed, the middle section, where your App should show its state and the toolbar on the bottom.
 
 ![hello world](images/helloWorld.png)
 
@@ -21,8 +21,8 @@ namespace hello_world {
 }
 ```
 
-1. All eKartoffel apps are written using callbacks, that is, functions that are called when certain functionality has to be performed. The function that is called when a app goes to the foreground is `startScreen`.
-2. _Very_ important: Strings in eKartoffel always have to be static and stored in the code memory segment. Always use PSTR, if not, the App will crash.
+1. All Kartoffel apps are written using callbacks, that is, functions that are called when certain functionality has to be performed. The function that is called when a app goes to the foreground is `startScreen`.
+2. _Very_ important: Strings in Kartoffel always have to be static and stored in the code memory segment. Always use PSTR, if not, the App will crash.
 3. This function adds a _home_ button in the toolbar, when pressed, the application is no longer on the foreground, and the desktop is shown.
 
 > [!TIP]

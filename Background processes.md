@@ -2,7 +2,7 @@ Until now we have seen examples of applications where we react to touches in the
 
 But many times we want to chage the state of the app without waiting for the interaction of the user. For example, we want to update a timer every second, or check the measurment of an electrode and take the corresponding action.
 
-There is one function you can implement in your app that is called `timeSlice(int fg, frequency frequency)`. As the name implies, every app gets a time slice from eKartoffel by having this function called.
+There is one function you can implement in your app that is called `timeSlice(int fg, frequency frequency)`. As the name implies, every app gets a time slice from Kartoffel by having this function called.
 
 The function gets two parameters. The first one, indicates if the application is the one on the foreground, that is, if it is the one that has _access_ to the display. The second one is a sort of counter that helps you execute action every one unit of time.
 
@@ -58,7 +58,7 @@ The _frequency_ parameter saves you of keeping track of the time. The possible v
 
 # Drawing inside _timeSlice_
 
-Try to avoid putting drawing code inside _timeSlice_. eKartoffel gives timeSlice total control of the screen to the apps when it calls _timeSlice_. So, this innocent code
+Try to avoid putting drawing code inside _timeSlice_. Kartoffel gives timeSlice total control of the screen to the apps when it calls _timeSlice_. So, this innocent code
 
 ```c
 #include "Kartoffel.h"
@@ -151,7 +151,7 @@ This code will work, with a granularity of one second.
 
 # Cooperative Multitasking
 
-eKartoffel can run many apps concurrently. As you can imagine, this is achieved by calling the _timeSlice_ function of each instance every second.
+Kartoffel can run many apps concurrently. As you can imagine, this is achieved by calling the _timeSlice_ function of each instance every second.
 
 This kind of multitasking is called cooperative. Each app gets the control from the scheduler, and returns it when it is ready. This is very simple, but has a big drawback: if the apps fails to return control to the scheduler, the whole system hangs, including the _other_ apps.
 

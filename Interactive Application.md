@@ -23,10 +23,10 @@ namespace hello_world {
 ```
 
 1. The variable to count the number of presses.
-2. Any function with the signature `void function(int param)` is called a _command_ in eKartoffel.
+2. Any function with the signature `void function(int param)` is called a _command_ in Kartoffel.
 3. A _command_ can ask a screen to be updated, using the `repaint()` function.
 4. `startScreen` is called when the app goes to foreground _and_ when the app is repainted.
-5. Here, a button with the label "+" is added. If pressed, the function `count` will be called with the parameter `0` (you could also omit the third parameter, 0 is passed by default). In this case, the parameter is not important. PSTR is important, if missing, eKartoffel will crash.
+5. Here, a button with the label "+" is added. If pressed, the function `count` will be called with the parameter `0` (you could also omit the third parameter, 0 is passed by default). In this case, the parameter is not important. PSTR is important, if missing, Kartoffel will crash.
 
 ## Commands
 
